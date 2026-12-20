@@ -177,21 +177,24 @@ After you confirm that a known-CVE fetch works on your machine, implement **Modu
 - NIST NVD update notes covering SSVC/affected data and enrichment changes: <https://www.nist.gov/itl/nvd>
 
 10. Technology Stack
-+--------------------------------+------------------------------------+
-|      Component	               |            Technology              |
-+--------------------------------+------------------------------------+
-|Programming                     | Python 3                           |
-|Vulnerability                   | database	NVD API 2.0               |
-|Vulnerability                   | identifiers	CVE|
-|Severity assessment             | CVSS v3.1 / v4.0|
-|Additional weakness information | CWE|
-|Data processing	               | Pandas, NumPy|
-|Machine learning	               | Scikit-learn|
-|NLP                             | TF-IDF, NLP preprocessing|
-|LLM integration                 | OpenAI API|
-|Backend	                       | FastAPI|
-|Database	                       | SQLite initially, PostgreSQL later|
-|Dashboard	                     | Streamlit|
-|Visualization                   |	Plotly|
-|Reporting	                     |Pandas, ReportLab|
-+--------------------------------+----------------------------------+
+
+| Component | Technology |
+|---|---|---|
+| `Programming/` | Python 3 |
+| `Vulnerability database/` | NVD API 2.0 |
+| `Vulnerability identifiers/` | CVE |
+| `Severity assessment/` | CVSS v3.1 / v4.0 |
+| `Additional weakness information/` | CWE |
+| `Data processing/` | Pandas, NumPy |
+| `Machine learning/` | Scikit-learn |
+| `NLP/` | TF-IDF, NLP preprocessing |
+| `LLM integration/` | OpenAI API |
+| `Backend/` | FastAPI |
+| `Database/` | SQLite initially, PostgreSQL later |
+| `Dashboard/` | Streamlit |
+| `Visualization/` | Plotly |
+| `Reporting/` | Pandas, ReportLab |
+
+
+
+
