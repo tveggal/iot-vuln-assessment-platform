@@ -176,7 +176,7 @@ After you confirm that a known-CVE fetch works on your machine, implement **Modu
 - NVD CVSS explanation: <https://nvd.nist.gov/vuln-metrics/cvss>
 - NIST NVD update notes covering SSVC/affected data and enrichment changes: <https://www.nist.gov/itl/nvd>
 
-10. Technology Stack
+## 10. Technology Stack
 
 | Component | Technology |
 |---|---|
