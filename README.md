@@ -179,7 +179,7 @@ After you confirm that a known-CVE fetch works on your machine, implement **Modu
 10. Technology Stack
 
 | Component | Technology |
-|---|---|---|
+|---|---|
 | `Programming/` | Python 3 |
 | `Vulnerability database/` | NVD API 2.0 |
 | `Vulnerability identifiers/` | CVE |
@@ -194,7 +194,3 @@ After you confirm that a known-CVE fetch works on your machine, implement **Modu
 | `Dashboard/` | Streamlit |
 | `Visualization/` | Plotly |
 | `Reporting/` | Pandas, ReportLab |
-
-
-
-
