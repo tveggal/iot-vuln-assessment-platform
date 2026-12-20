@@ -1,0 +1,54 @@
+from vuln_assess.nvd.parser import parse_cve_item
+from vuln_assess.storage.database import VulnerabilityDatabase
+
+
+def make_item(score=9.8):
+    return {
+        "cve": {
+            "id": "CVE-2099-11111",
+            "descriptions": [{"lang": "en", "value": "Database test record."}],
+            "metrics": {
+                "cvssMetricV31": [
+                    {
+                        "type": "Primary",
+                        "source": "nvd@nist.gov",
+                        "cvssData": {
+                            "version": "3.1",
+                            "baseScore": score,
+                            "baseSeverity": "CRITICAL",
+                            "vectorString": "CVSS:3.1/example",
+                        },
+                    }
+                ]
+            },
+            "cisaExploitAdd": "2099-01-01",
+        }
+    }
+
+
+def test_database_upsert_and_read(tmp_path):
+    db = VulnerabilityDatabase(tmp_path / "test.db")
+    db.initialize()
+
+    assert db.upsert_many([parse_cve_item(make_item())]) == 1
+    assert db.count_cves() == 1
+
+    record = db.get_cve("cve-2099-11111")
+    assert record is not None
+    assert record["cvss_score"] == 9.8
+    assert record["cisa_kev"] == 1
+
+    # A later NVD refresh updates an existing CVE rather than duplicating it.
+    assert db.upsert_many([parse_cve_item(make_item(score=9.1))]) == 1
+    assert db.count_cves() == 1
+    assert db.get_cve("CVE-2099-11111")["cvss_score"] == 9.1
+
+
+def test_database_filters_by_severity_and_kev(tmp_path):
+    db = VulnerabilityDatabase(tmp_path / "test.db")
+    db.initialize()
+    db.upsert_many([parse_cve_item(make_item())])
+
+    assert len(db.list_cves(severity="CRITICAL")) == 1
+    assert len(db.list_cves(kev_only=True)) == 1
+    assert db.severity_counts()["CRITICAL"] == 1
